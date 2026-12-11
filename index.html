@@ -1,312 +1,430 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Futchê Manager — o manager de futebol com sotaque gaúcho</title>
-  <meta name="description" content="Futchê Manager: jogo de técnico de futebol brasileiro, gratuito, feito no RS. Do Bento Freitas ao Estrela D'Alva: assuma o seu clube e faça história.">
-  <!-- prévia do link (LinkedIn, WhatsApp, Facebook): endereços completos -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://skarualcker.github.io/raccooncity-fansite/">
-  <meta property="og:site_name" content="Futchê Manager">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Futchê Manager · o manager de futebol com sotaque gaúcho">
-  <meta property="og:description" content="Gauchão com Série A2, VAR com suspense, mascotes à beira do campo, torcida que decide jogo e narrador gaúcho. Em testes, para Windows.">
-  <meta property="og:image" content="https://skarualcker.github.io/raccooncity-fansite/img/capa.jpg">
-  <meta property="og:image:width" content="1536">
-  <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="Capa do Futchê Manager">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://skarualcker.github.io/raccooncity-fansite/">
-  <link rel="icon" href="img/icone.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raccoon City | Fan Site</title>
+    
+    <!-- ADICIONE ESTA LINHA - EMAILJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body>
 
-<header id="topo">
-  <a href="#inicio" class="marca">FUTCHÊ <span>MANAGER</span></a>
-  <nav>
-    <a href="#interior">Interior</a>
-    <a href="#jogo">O jogo</a>
-    <a href="#narrador">Narrador</a>
-    <a href="#galeria">Galeria</a>
-    <a href="#baixar" class="nav-baixar">Em breve</a>
-  </nav>
-</header>
+<body class="bg-black text-gray-200 resident-theme">
+    <!-- Efeito de ruído de TV (opcional) -->
+    <div class="tv-noise"></div>
+    
+    <!-- Header with Navigation -->
+    <header class="sticky top-0 z-50 bg-black/90 backdrop-blur-sm border-b border-red-900 shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center mb-4 md:mb-0">
+                <img src="images/logo.png" alt="Umbrella Corporation Logo" class="umbrella-logo h-10 mr-3">
+                <h1 class="text-2xl md:text-3xl font-bold blood-text tracking-wider">RACCOON CITY OPEN WORLD</h1>
+            </div>
+            <nav class="flex space-x-1 md:space-x-6">
+                <a href="#home" class="nav-link px-3 py-2 text-sm md:text-base hover:text-red-700 transition duration-300">INÍCIO</a>
+                <a href="#story" class="nav-link px-3 py-2 text-sm md:text-base hover:text-red-700 transition duration-300">PROJETO</a>
+                <a href="#characters" class="nav-link px-3 py-2 text-sm md:text-base hover:text-red-700 transition duration-300">CRIADOR</a>
+                <a href="#gallery" class="nav-link px-3 py-2 text-sm md:text-base hover:text-red-700 transition duration-300">GALERIA</a>
+                <a href="#contact" class="nav-link px-3 py-2 text-sm md:text-base hover:text-red-700 transition duration-300">CONTATO</a>
+            </nav>
+                <!-- No header, após o nav -->
+            <div class="blood-drips">
+                <!-- As gotas de sangue serão geradas dinamicamente -->
+            </div>
+        </div>
+    </header>
 
-<!-- ===================== HERO ===================== -->
-<section id="inicio" class="hero">
-  <div class="hero-fundo"></div>
-  <div class="refletor r1"></div><div class="refletor r2"></div>
-  <div class="hero-conteudo">
-    <p class="selo">⚽ Em testes · Windows · Feito no RS</p>
-    <h1>O manager de futebol<br><em>com sotaque gaúcho</em></h1>
-    <p class="hero-texto">
-      Assuma um clube do futebol brasileiro, monte o time, encha o estádio e aguente a pressão da diretoria.
-      Do Grenal ao Bento Freitas, do Colosso da Lagoa ao Estrela D'Alva: <strong>a peleia é tua, tchê.</strong>
-    </p>
+    <!-- Áudio de fundo -->
+    <audio id="bg-music" loop hidden>
+        <source src="audio/bgm.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio HTML5.
+    </audio>
 
-    <!-- placar ao vivo (efeito) -->
-    <div class="placar" aria-label="Exemplo de narração">
-      <div class="placar-linha">
-        <span class="time">Guarany</span>
-        <span class="gols" id="golsCasa">0</span>
-        <span class="relogio" id="relogio">0'</span>
-        <span class="gols" id="golsFora">0</span>
-        <span class="time">Brasil de Pelotas</span>
-      </div>
-      <p class="narracao" id="narracao">&nbsp;</p>
+    <!-- Botão de som -->
+    <div class="fixed bottom-4 right-4 z-50 flex gap-2">
+        <button id="toggle-sound" class="bg-red-900/80 hover:bg-red-700 text-white px-4 py-2 rounded shadow-lg font-bold border border-red-700">
+            <i class="fas fa-volume-up mr-2"></i>Som
+        </button>
     </div>
 
-    <div class="botoes">
-      <a href="#baixar" class="bt bt-principal">Em breve</a>
-      <a href="#galeria" class="bt bt-sec">Ver o jogo</a>
+    <!-- Hero Section com Vídeo de Fundo -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="video-background">
+            <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-60">
+                <source src="wallpaper/MAINMENU COMP.mp4" type="video/mp4">
+                Seu navegador não suporta vídeos HTML5.
+            </video>
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/70 to-black"></div>
+        <div class="relative z-10 container mx-auto px-4 text-center">
+            <h2 class="typewriter text-3xl md:text-5xl font-bold mb-6 blood-text tracking-wider">
+                BEM-VINDO A RACCOON CITY
+            </h2>
+            <div class="resident-textbox max-w-4xl mx-auto p-6 mb-8">
+                <p class="text-lg md:text-xl leading-relaxed text-justify">
+                    Um projeto feito de fã, para fãs, inspirado no universo sombrio e envolvente da icônica franquia Resident Evil. Se você, como nós, sempre sonhou em explorar cada rua, beco e prédio dessa cidade marcada pelo terror da Umbrella Corporation, prepare-se: esse sonho está prestes a se tornar realidade.
+                    <br><br>
+                    Graças ao talento e dedicação de Robin, criador do canal <span class="blood-text font-bold">RBS Maquetes Eletrônicas</span>, você poderá vivenciar Raccoon City 24 horas antes do surto do T-Vírus, em um jogo de mundo aberto único, imersivo e cheio de tensão.
+                    <br><br>
+                    Nesta recriação detalhada e fiel, os jogadores poderão mergulhar na atmosfera decadente da cidade, descobrir segredos ocultos, desvendar conspirações e enfrentar os primeiros sinais do horror que está por vir.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#story" class="resident-btn px-6 py-3 mb-2 sm:mb-0">
+                    <i class="fas fa-file-contract mr-2"></i> SAIBA MAIS
+                </a>
+                <a href="#characters" class="resident-btn px-6 py-3 bg-red-900/50">
+                    <i class="fas fa-user mr-2"></i> CONHEÇA O CRIADOR
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="py-16 bg-gray-900/50 relative">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-900 to-transparent"></div>
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center blood-text tracking-wider section-title">
+                PROJETO RACCOON CITY OPEN WORLD
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="resident-textbox p-6">
+                    <p class="mb-4 text-lg">
+                        Essa experiência virtual é ambientada na icônica cidade de Raccoon City. Diferente de um jogo tradicional, o projeto será um passeio virtual, onde os fãs poderão explorar de forma imersiva diversos locais clássicos e memoráveis da franquia.
+                    </p>
+                    <p class="mb-4 text-lg">
+                        Entre esses locais, estarão incluídos a famosa Mansão Spencer, o Desert Trail Motel com seu posto de gasolina, a delegacia de polícia R.P.D., a imponente Clock Tower, o hospital da cidade, o parque municipal e a zona industrial.
+                    </p>
+                    <p class="text-lg">
+                        A ideia é proporcionar aos fãs a oportunidade de caminhar por esses cenários como se realmente estivessem dentro do universo de Resident Evil, revivendo a atmosfera sombria e envolvente que marcou a história da série.
+                    </p>
+                    <div class="mt-6 flex justify-center">
+                        <a href="#gallery" class="resident-btn-sm">
+                            <i class="fas fa-images mr-2"></i> VER GALERIA
+                        </a>
+                    </div>
+                </div>
+<div class="rounded-lg border-2 border-red-900 shadow-2xl relative">
+
+    <!-- BADGE SUPERIOR -->
+    <div class="absolute -top-4 -left-4 bg-red-900/90 text-white p-3 rounded-lg border border-red-700 z-20">
+        <p class="text-sm font-bold"><i class="fas fa-play-circle mr-2"></i> TEASER NÃO OFICIAL</p>
     </div>
-  </div>
-  <div class="poster"><img src="img/capa.jpg" alt="Capa do Futchê Manager"></div>
-  <a href="#interior" class="rolar" aria-label="Rolar">⌄</a>
-</section>
 
-<!-- ===================== INTERIOR ===================== -->
-<section id="interior" class="secao">
-  <div class="faixa-rs"><span></span><span></span><span></span></div>
-  <h2>O Gauchão não é só Grenal</h2>
-  <p class="sub">
-    No Futchê, o interior tem vez. Estádio, cores e mascote de cada clube estão no jogo.
-    Escolha o teu e leve ele lá pra cima.
-  </p>
-
-  <div class="clubes">
-    <article class="clube com-escudo" style="--c1:#0B1F4B;--c2:#FFD100">
-      <div class="clube-faixa"></div>
-      <img class="clube-escudo" src="img/escudo-arealense.png" alt="Brasão do Arealense">
-      <h3>Arealense</h3>
-      <p class="apelido">Arealense de Pelotas</p>
-      <ul>
-        <li><b>Cidade</b> Pelotas</li>
-        <li><b>Estádio</b> Maracalombo · 5.000</li>
-        <li><b>Mascote</b> Ratão</li>
-        <li><b>Série</b> C</li>
-      </ul>
-    </article>
-    <article class="clube com-escudo" style="--c1:#101010;--c2:#F03050">
-      <div class="clube-faixa"></div>
-      <img class="clube-escudo" src="img/escudo-c64810.png" alt="Brasão do Brasil de Pelotas">
-      <h3>Brasil de Pelotas</h3>
-      <p class="apelido">Grêmio Esportivo Brasil · o Xavante</p>
-      <ul>
-        <li><b>Cidade</b> Pelotas</li>
-        <li><b>Estádio</b> Bento Freitas · 18.000</li>
-        <li><b>Mascote</b> Índio Xavante</li>
-        <li><b>Série</b> D · Gauchão A2</li>
-      </ul>
-    </article>
-    <article class="clube com-escudo" style="--c1:#703050;--c2:#1070B0">
-      <div class="clube-faixa"></div>
-      <img class="clube-escudo" src="img/escudo-c20062.png" alt="Brasão do Caxias">
-      <h3>Caxias</h3>
-      <p class="apelido">S. E. R. Caxias do Sul</p>
-      <ul>
-        <li><b>Cidade</b> Caxias do Sul</li>
-        <li><b>Estádio</b> Centenário · 22.132</li>
-        <li><b>Mascote</b> Bepe</li>
-        <li><b>Série</b> C</li>
-      </ul>
-    </article>
-    <article class="clube com-escudo" style="--c1:#D6001C;--c2:#00843D">
-      <div class="clube-faixa"></div>
-      <img class="clube-escudo" src="img/escudo-farroupilha.png" alt="Brasão do Farroupilha">
-      <h3>Farroupilha</h3>
-      <p class="apelido">Grêmio Atlético Farroupilha</p>
-      <ul>
-        <li><b>Cidade</b> Pelotas</li>
-        <li><b>Estádio</b> Nicolau Fico · 5.000</li>
-        <li><b>Série</b> D</li>
-      </ul>
-    </article>
-    <article class="clube com-escudo" style="--c1:#F01010;--c2:#F05050">
-      <div class="clube-faixa"></div>
-      <img class="clube-escudo" src="img/escudo-c20225.png" alt="Brasão do Guarany de Bagé">
-      <h3>Guarany de Bagé</h3>
-      <p class="apelido">Guarany Futebol Clube</p>
-      <ul>
-        <li><b>Cidade</b> Bagé</li>
-        <li><b>Estádio</b> Estrela D'Alva · 5.000</li>
-        <li><b>Mascote</b> Índio</li>
-        <li><b>Série</b> D</li>
-      </ul>
-    </article>
-    <article class="clube com-escudo" style="--c1:#109030;--c2:#50B070">
-      <div class="clube-faixa"></div>
-      <img class="clube-escudo" src="img/escudo-c20027.png" alt="Brasão do Juventude">
-      <h3>Juventude</h3>
-      <p class="apelido">Esporte Clube Juventude</p>
-      <ul>
-        <li><b>Cidade</b> Caxias do Sul</li>
-        <li><b>Estádio</b> Alfredo Jaconi · 19.924</li>
-        <li><b>Mascote</b> Periquito</li>
-        <li><b>Série</b> B</li>
-      </ul>
-    </article>
-    <article class="clube com-escudo" style="--c1:#103090;--c2:#D0D0F0">
-      <div class="clube-faixa"></div>
-      <img class="clube-escudo" src="img/escudo-c20319.png" alt="Brasão do São José">
-      <h3>São José</h3>
-      <p class="apelido">Esporte Clube São José</p>
-      <ul>
-        <li><b>Cidade</b> Porto Alegre</li>
-        <li><b>Estádio</b> Passo D'Areia · 10.600</li>
-        <li><b>Série</b> D</li>
-      </ul>
-    </article>
-    <article class="clube com-escudo" style="--c1:#F03030;--c2:#F07070">
-      <div class="clube-faixa"></div>
-      <img class="clube-escudo" src="img/escudo-c33061.png" alt="Brasão do São Luiz">
-      <h3>São Luiz</h3>
-      <p class="apelido">Esporte Clube São Luiz</p>
-      <ul>
-        <li><b>Cidade</b> Ijuí</li>
-        <li><b>Estádio</b> 19 de Outubro · 3.300</li>
-        <li><b>Mascote</b> Zangão</li>
-        <li><b>Série</b> D</li>
-      </ul>
-    </article>
-    <article class="clube com-escudo" style="--c1:#107010;--c2:#F0F010">
-      <div class="clube-faixa"></div>
-      <img class="clube-escudo" src="img/escudo-c20379.png" alt="Brasão do Ypiranga">
-      <h3>Ypiranga</h3>
-      <p class="apelido">Ypiranga Futebol Clube · Erechim</p>
-      <ul>
-        <li><b>Cidade</b> Erechim</li>
-        <li><b>Estádio</b> Colosso da Lagoa · 22.000</li>
-        <li><b>Mascote</b> Canário</li>
-        <li><b>Série</b> C</li>
-      </ul>
-    </article>
-    <article class="clube clube-criar">
-      <div class="clube-faixa"></div>
-      <h3>O teu clube</h3>
-      <p class="apelido">Nenhum desses é o teu?</p>
-      <p class="criar-texto">
-        Crie o teu clube do zero: nome, cidade, escudo, cores, estádio e mascote.
-        Ele começa na Série D e o resto é contigo.
-      </p>
-    </article>
-  </div>
-  <div class="grenal">
-    <img src="img/escudo-gre.png" alt="Brasão do Grêmio">
-    <p>E a dupla Grenal também está lá, claro. <span>Ca-Ju, Grenal e os clássicos de cada estado valem como clássico de verdade: estádio cheio e jogo pegado.</span></p>
-    <img src="img/escudo-int.png" alt="Brasão do Internacional">
-  </div>
-
-  <div class="a2">
-    <h3>Série A2: o acesso também tá no jogo</h3>
-    <p>Os 16 clubes da Divisão de Acesso gaúcha de 2026, no formato da FGF: turno único, os 8 melhores no mata-mata
-      e os dois finalistas sobem para o Gauchão. Bra-Pel de volta, e valendo acesso.</p>
-    <div class="a2-clubes">
-      <figure><img src="img/a2/AIM.png" alt="Aimoré" loading="lazy"><figcaption>Aimoré<span>São Leopoldo</span></figcaption></figure>
-      <figure><img src="img/a2/APA.png" alt="Apafut" loading="lazy"><figcaption>Apafut<span>Caxias do Sul</span></figcaption></figure>
-      <figure><img src="img/a2/BAG.png" alt="Bagé" loading="lazy"><figcaption>Bagé<span>Bagé</span></figcaption></figure>
-      <figure><img src="img/a2/BRA.png" alt="Brasil de Pelotas" loading="lazy"><figcaption>Brasil de Pelotas<span>Pelotas</span></figcaption></figure>
-      <figure><img src="img/a2/ESP.png" alt="Esportivo" loading="lazy"><figcaption>Esportivo<span>Bento Gonçalves</span></figcaption></figure>
-      <figure><img src="img/a2/GAU.png" alt="Gaúcho" loading="lazy"><figcaption>Gaúcho<span>Passo Fundo</span></figcaption></figure>
-      <figure><img src="img/a2/GLO.png" alt="Glória" loading="lazy"><figcaption>Glória<span>Vacaria</span></figcaption></figure>
-      <figure><img src="img/a2/GRA.png" alt="Gramadense" loading="lazy"><figcaption>Gramadense<span>Gramado</span></figcaption></figure>
-      <figure><img src="img/a2/GUV.png" alt="Guarani" loading="lazy"><figcaption>Guarani<span>Venâncio Aires</span></figcaption></figure>
-      <figure><img src="img/a2/LAJ.png" alt="Lajeadense" loading="lazy"><figcaption>Lajeadense<span>Lajeado</span></figcaption></figure>
-      <figure><img src="img/a2/PFU.png" alt="Passo Fundo" loading="lazy"><figcaption>Passo Fundo<span>Passo Fundo</span></figcaption></figure>
-      <figure><img src="img/a2/PEL.png" alt="Pelotas" loading="lazy"><figcaption>Pelotas<span>Pelotas</span></figcaption></figure>
-      <figure><img src="img/a2/SCR.png" alt="Santa Cruz" loading="lazy"><figcaption>Santa Cruz<span>Santa Cruz do Sul</span></figcaption></figure>
-      <figure><img src="img/a2/SERC.png" alt="SERC Brasil" loading="lazy"><figcaption>SERC Brasil<span>Farroupilha</span></figcaption></figure>
-      <figure><img src="img/a2/UNF.png" alt="União Frederiquense" loading="lazy"><figcaption>União Frederiquense<span>Frederico Westphalen</span></figcaption></figure>
-      <figure><img src="img/a2/VER.png" alt="Veranópolis" loading="lazy"><figcaption>Veranópolis<span>Veranópolis</span></figcaption></figure>
+    <!-- BADGE INFERIOR -->
+    <div class="absolute -bottom-4 -right-4 bg-red-900/90 text-white p-3 rounded-lg border border-red-700 z-20">
+        <p class="text-sm font-bold"><i class="fas fa-exclamation-triangle mr-2"></i> AMBIENTE 100% IMERSIVO</p>
     </div>
-  </div>
-</section>
 
-<!-- ===================== O JOGO ===================== -->
-<section id="jogo" class="secao secao-escura">
-  <div class="faixa-rs"><span></span><span></span><span></span></div>
-  <h2>Tudo que um técnico enfrenta</h2>
-  <p class="sub">Simples de começar, difícil de largar.</p>
+    <!-- ÁREA QUE DE FATO CRESCE -->
+    <div class="teaser-wrapper" onclick="openTeaserVideo()">
 
-  <div class="recursos">
-    <div class="recurso"><i>🏆</i><h3>Calendário de verdade</h3><p>Brasileirão das Séries A a D com os regulamentos reais de 2026, estaduais, Copa do Brasil e Libertadores.</p></div>
-    <div class="recurso"><i>📋</i><h3>Tática que faz diferença</h3><p>Formação, postura, estilo, marcação e ritmo. Jogador fora de posição rende menos, e o auxiliar avisa.</p></div>
-    <div class="recurso"><i>📻</i><h3>Jogo ao vivo</h3><p>Narração lance a lance, plantão com os outros jogos, VAR, substituições e mudança de tática no meio da partida.</p></div>
-    <div class="recurso"><i>🔍</i><h3>Relatório do adversário</h3><p>Provável escalação, força por setor, pendurados, desfalques e os pitacos do auxiliar antes de cada jogo.</p></div>
-    <div class="recurso"><i>🏟️</i><h3>O teu estádio</h3><p>Amplie a arquibancada, instale refletores e telão, defina o preço de cada setor. Casa cheia empurra o time.</p></div>
-    <div class="recurso"><i>💰</i><h3>Mercado e finanças</h3><p>Negocie compras, vendas e salários. Bilheteria, TV e patrocínio pagam a folha, e a conta tem que fechar.</p></div>
-    <div class="recurso"><i>🔥</i><h3>Jogos que valem mais</h3><p>Clássicos, confronto direto, acesso, rebaixamento e final: a pressão aparece na tabela, na torcida e na diretoria.</p></div>
-    <div class="recurso"><i>🎤</i><h3>Imprensa e diretoria</h3><p>Coletivas, reputação, metas da temporada e a cadeira quente dos técnicos. Perdeu demais? A diretoria cobra.</p></div>
-    <div class="recurso"><i>🌱</i><h3>CT e categorias de base</h3><p>Invista na estrutura para lesionar menos e revelar guris. Temporada após temporada, o elenco evolui.</p></div>
-    <div class="recurso"><i>📺</i><h3>VAR com suspense</h3><p>O lance vai para a revisão, a narração segura a tensão e o gol pode ser anulado. Com a regra real de 2026: tem VAR onde existe de verdade.</p></div>
-    <div class="recurso"><i>🐀</i><h3>Mascote à beira do campo</h3><p>Cada clube com o seu mascote real: o Lobo, o Periquito, o Xavante, o Ratão. Ele aparece no campinho durante a partida.</p></div>
-    <div class="recurso"><i>📣</i><h3>A torcida decide jogo</h3><p>Jogo que vale acesso ou rebaixamento lota o estádio, e casa cheia empurra o time no resultado. A arquibancada ainda comenta cada jogador.</p></div>
-    <div class="recurso"><i>🟨</i><h3>Cartões por competição</h3><p>Como na CBF: amarelo do Gauchão não suspende no Brasileirão, e o relatório mostra quem está pendurado em cada torneio.</p></div>
-    <div class="recurso"><i>⚔️</i><h3>Rivalidades que nascem em campo</h3><p>Além dos clássicos de verdade, jogo pegado e decisão viram rivalidade nova, que esquenta e esfria com o tempo.</p></div>
-    <div class="recurso"><i>🔄</i><h3>Auxiliar ao vivo</h3><p>O adversário mudou a tática ou ficou com um a menos? O auxiliar avisa na hora, e dá para trocar jogadores de lugar com dois cliques.</p></div>
-  </div>
-</section>
+        <img src="images/cidade2.jpeg" 
+             alt="Raccoon City outbreak" 
+             class="w-full rounded-lg"
+             id="teaser-image">
 
-<!-- ===================== NARRADOR ===================== -->
-<section id="narrador" class="secao narrador">
-  <div class="faixa-rs"><span></span><span></span><span></span></div>
-  <h2>Narração com a nossa cara</h2>
-  <p class="sub">O narrador gaúcho tem mais de 500 frases. Algumas delas:</p>
-  <div class="radio">
-    <div class="radio-luz"></div>
-    <blockquote id="fraseRadio">Bah, tá valendo! Te aprochega que o jogo vai começar!</blockquote>
-    <div class="radio-pontos" id="pontosRadio"></div>
-  </div>
-</section>
-
-<!-- ===================== GALERIA ===================== -->
-<section id="galeria" class="secao secao-escura">
-  <div class="faixa-rs"><span></span><span></span><span></span></div>
-  <h2>Galeria</h2>
-  <p class="sub">Prints de uma carreira com o Arealense de Pelotas, o Ratão, recriado no jogo. Clique para ampliar.</p>
-  <div class="galeria">
-    <figure data-img="img/partida.jpg"><img src="img/partida.jpg" alt="Partida ao vivo: Arealense x Juventude pelo Gauchão" loading="lazy"><figcaption>Gauchão ao vivo no Maracalombo, com o Ratão à beira do campo</figcaption></figure>
-    <figure data-img="img/adversario.jpg"><img src="img/adversario.jpg" alt="Relatório do adversário" loading="lazy"><figcaption>Relatório do adversário e os pitacos do auxiliar</figcaption></figure>
-    <figure data-img="img/fim-de-jogo.jpg"><img src="img/fim-de-jogo.jpg" alt="Gol do adversário e alerta do auxiliar" loading="lazy"><figcaption>Gol, plantão dos outros jogos e o alerta do auxiliar</figcaption></figure>
-    <figure data-img="img/tatica.jpg"><img src="img/tatica.jpg" alt="Tela de tática" loading="lazy"><figcaption>Monte o time no campinho</figcaption></figure>
-    <figure data-img="img/estadio.jpg"><img src="img/estadio.jpg" alt="Estádio Maracalombo" loading="lazy"><figcaption>O Maracalombo e as obras do estádio</figcaption></figure>
-    <figure data-img="img/inicio.jpg"><img src="img/inicio.jpg" alt="Tela inicial da carreira" loading="lazy"><figcaption>Diretoria, torcida e próximo jogo</figcaption></figure>
-  </div>
-</section>
-
-<!-- ===================== BAIXAR ===================== -->
-<section id="baixar" class="secao baixar">
-  <div class="faixa-rs"><span></span><span></span><span></span></div>
-  <h2>Em breve</h2>
-  <p class="sub">O Futchê está em fase de testes fechados, com uma turma de amigos colocando o jogo à prova.</p>
-  <div class="baixar-caixa em-breve">
-    <div class="bt bt-principal bt-grande bt-breve">⏳ Em breve</div>
-    <ul class="requisitos">
-      <li><b>Sistema</b> Windows 10 ou 11 (64 bits)</li>
-      <li><b>Preço</b> grátis</li>
-      <li><b>Situação</b> testes fechados</li>
-    </ul>
-    <p class="breve-texto">Bah, falta pouco! Enquanto isso, o time segue treinando: ajustando o motor das partidas, o mercado e a narração.</p>
-  </div>
-</section>
-
-<footer>
-  <p class="marca">FUTCHÊ <span>MANAGER</span></p>
-  <p>Projeto independente e sem fins lucrativos, feito por fã de futebol.</p>
-  <p class="aviso">Não é oficial e não tem vínculo com a CBF, federações ou clubes. Nomes e marcas pertencem aos seus donos.</p>
-</footer>
-
-<div id="lightbox" class="lightbox" aria-hidden="true">
-  <button class="fechar" aria-label="Fechar">✕</button>
-  <img alt="">
-  <p class="legenda"></p>
+        <div class="teaser-play-icon">
+            <i class="fas fa-play-circle text-white text-7xl drop-shadow-2xl"></i>
+        </div>
+    </div>
 </div>
+            </div>
+        </div>
+    </section>
 
-<script src="script.js"></script>
+    <!-- Characters Section -->
+    <section id="characters" class="py-16 bg-black relative">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-900 to-transparent"></div>
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center blood-text tracking-wider section-title">
+                CRIADOR
+            </h2>
+            
+            <div class="flex justify-center">
+                <div class="character-card bg-gray-900 rounded-lg overflow-hidden border-2 border-gray-800 transition-all duration-500 cursor-pointer w-full max-w-2xl hover:border-red-900 hover:shadow-2xl hover:shadow-red-900/30">
+                    <div class="relative flex flex-col items-center">
+    <div class="w-full max-w-md"> <!-- ou ajuste a largura máxima -->
+        <img src="images/robin.png" alt="Robin Oliver" class="w-full h-96 object-cover">
+        <div class="absolute top-0 left-0 bg-red-900/90 text-white px-4 py-2 font-bold">
+            <i class="fas fa-id-card mr-2"></i> DESENVOLVEDOR
+        </div>
+    </div>
+</div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold blood-text mb-4 tracking-wider">ROBIN OLIVER</h3>
+                        <div class="resident-textbox p-4 mb-4">
+                            <p class="text-gray-300">
+                                Sou o Robin Oliver e atuo com arquitetura e engenharia, focando em projetos e level design. Participei do desenvolvimento do Resident Evil 3 Remake Fangame e contribuí com modelagens para o filme The Keepers Diary, dirigido por Andrew Saullo, em parceria com Charlie Kraslavsky, que interpretou Chris Redfield no Resident Evil 1 clássico.
+                            </p>
+                        </div>
+                        <div class="resident-textbox p-4 bg-gray-800/50">
+                            <p class="text-gray-300 font-bold">
+                                <i class="fas fa-tools mr-2 text-red-600"></i> Atualmente, estou trabalhando em um passeio virtual completo por Raccoon City e também desenvolvendo um jogo em mundo aberto ambientado na cidade.
+                            </p>
+                        </div>
+                        <div class="mt-6 flex justify-center space-x-4">
+                            <a href="https://www.youtube.com/@rbsmaqueteeletronica5724" target="_blank" class="resident-btn-sm">
+                                <i class="fab fa-youtube mr-2"></i> YouTube
+                            </a>
+                            <a href="https://www.instagram.com/rbsmaqueteeletronica/?hl=pt-br" target="_blank" class="resident-btn-sm">
+                                <i class="fab fa-instagram mr-2"></i> Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (antiga Downloads) -->
+    <section id="gallery" class="py-16 bg-gray-900/50 relative">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-900 to-transparent"></div>
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center blood-text tracking-wider section-title">
+                GALERIA
+            </h2>
+            <div class="grid grid-cols-1 gap-6">
+                <!-- Gallery Card -->
+                <div class="bg-black rounded-lg border border-red-900 p-6 resident-textbox">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-camera-retro text-4xl blood-text mb-3"></i>
+                        <h3 class="text-2xl font-bold mb-2">WALLPAPERS E VÍDEOS</h3>
+                        <p class="text-gray-400">Coleção de wallpapers e vídeos em alta resolução de Raccoon City</p>
+                    </div>
+                    <div class="gallery grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Wallpapers -->
+                        <img src="wallpaper/mansao007_000000.png" alt="Mansão Spencer" class="gallery-item">
+                        <img src="wallpaper/mansao1.png" alt="Mansão Spencer Interior" class="gallery-item">
+                        <img src="wallpaper/mansao2.png" alt="Mansão Spencer Escada" class="gallery-item">
+                        <img src="wallpaper/galpao.png" alt="Galpão Industrial" class="gallery-item">
+                        <img src="wallpaper/GARAGEM 06_000000.jpeg" alt="Garagem" class="gallery-item">
+                        <img src="wallpaper/galpao2.png" alt="Galpão 2" class="gallery-item">
+                        <img src="wallpaper/clock 06_000000.png" alt="Clock Tower" class="gallery-item">
+                        <img src="wallpaper/006a_000000.jpeg" alt="Bonde" class="gallery-item">
+                        <img src="wallpaper/clock 01_000000.png" alt="Clock Tower Relógio" class="gallery-item">
+                        
+                        <!-- Vídeos -->
+                        <div class="video-container">
+                            <video controls class="gallery-video">
+                                <source src="wallpaper/mansao 07.mp4" type="video/mp4">
+                                Seu navegador não suporta o elemento de vídeo.
+                            </video>
+                            <p class="text-center text-sm text-gray-400 mt-2">Mansão Spencer</p>
+                        </div>
+                        <div class="video-container">
+                            <video controls class="gallery-video">
+                                <source src="wallpaper/FIM02.mp4" type="video/mp4">
+                                Seu navegador não suporta o elemento de vídeo.
+                            </video>
+                            <p class="text-center text-sm text-gray-400 mt-2">Trailer do Projeto</p>
+                        </div>
+                        <div class="video-container">
+                            <video controls class="gallery-video">
+                                <source src="wallpaper/MAINMENU COMP.mp4" type="video/mp4">
+                                Seu navegador não suporta o elemento de vídeo.
+                            </video>
+                            <p class="text-center text-sm text-gray-400 mt-2">Menu Principal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Contact + Download Section -->
+<section id="contact" class="py-16 bg-gray-900/50 text-white relative">
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-900 to-transparent"></div>
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8 blood-text tracking-wider section-title">CONTATO</h2>
+        
+        <!-- ETAPA 1: Formulário de Contato (inicial) -->
+        <div id="contact-step-1" class="max-w-2xl mx-auto">
+            <p class="text-center mb-10 max-w-xl mx-auto text-lg">
+                Envie uma mensagem para saber mais sobre o projeto e receber o link de download do Resident Evil Remake Fangame
+            </p>
+            
+            <div class="resident-textbox p-8">
+                <form id="contactForm">
+                    <div class="mb-6">
+                        <label class="block mb-3 text-lg">
+                            <i class="fas fa-user mr-2 text-red-600"></i> Nome
+                        </label>
+                        <input type="text" id="user_name" name="name" 
+                               class="resident-input w-full px-4 py-3 rounded" 
+                               placeholder="Seu nome completo" required>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block mb-3 text-lg">
+                            <i class="fas fa-envelope mr-2 text-red-600"></i> E-mail
+                        </label>
+                        <input type="email" id="user_email" name="email" 
+                               class="resident-input w-full px-4 py-3 rounded" 
+                               placeholder="seu@melhor.email" required>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <label class="block mb-3 text-lg">
+                            <i class="fas fa-comment mr-2 text-red-600"></i> Mensagem
+                        </label>
+                        <textarea id="message" name="message" rows="5" 
+                                  class="resident-input w-full px-4 py-3 rounded" 
+                                  placeholder="Conte sobre seu interesse no projeto, se tem experiência com programação, modelagem 3D, etc..." 
+                                  required></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="resident-btn px-8 py-3 text-lg w-full">
+                            <i class="fas fa-paper-plane mr-2"></i> ENVIAR MENSAGEM E RECEBER DOWNLOAD
+                        </button>
+                        <p class="text-gray-400 text-sm mt-3">
+                            <i class="fas fa-lock mr-1"></i> Após enviar, você receberá o link para download
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- ETAPA 2: Confirmação + Download (escondida inicialmente) -->
+        <div id="contact-step-2" class="hidden max-w-2xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="inline-block bg-green-900/20 p-4 rounded-full mb-6">
+                    <i class="fas fa-check-circle text-5xl text-green-500"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-green-300 mb-4">MENSAGEM ENVIADA COM SUCESSO!</h3>
+                <p class="text-xl text-gray-300 mb-2">Obrigado pelo seu interesse, <span id="user-greeting" class="blood-text font-bold"></span>!</p>
+                <p class="text-gray-400">Sua mensagem foi enviada para o Robin. Agora você pode baixar o jogo:</p>
+            </div>
+            
+            <div class="resident-textbox p-8 border-2 border-green-900/30">
+                <div class="text-center">
+                    <div class="inline-block bg-red-900/20 p-4 rounded-full mb-6">
+                        <i class="fas fa-download text-4xl blood-text"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4">RESIDENT EVIL REMAKE FAN GAME</h4>
+                    <p class="text-gray-400 mb-8">Versão Alpha</p>
+                    
+                    <!-- Botão de Download PRINCIPAL -->
+                    <a href="https://drive.google.com/file/d/1C4R4p_a31Hh23iFTQu1nJHHoGi-HKsWy/view" 
+                       target="_blank"
+                       id="download-btn-main"
+                       class="resident-btn px-10 py-4 text-xl inline-block mb-6 transform hover:scale-105 transition-transform">
+                        <i class="fas fa-download mr-3"></i> BAIXAR JOGO AGORA
+                    </a>
+                    
+                    <!-- Detalhes Técnicos -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
+                        <div class="bg-gray-900/50 p-3 rounded-lg">
+                            <i class="fas fa-hdd text-red-500 mb-2"></i>
+                            <p class="text-sm">20GB</p>
+                        </div>
+                        <div class="bg-gray-900/50 p-3 rounded-lg">
+                            <i class="fas fa-desktop text-red-500 mb-2"></i>
+                            <p class="text-sm">Windows 10/11</p>
+                        </div>
+                        <div class="bg-gray-900/50 p-3 rounded-lg">
+                            <i class="fas fa-code-branch text-red-500 mb-2"></i>
+                            <p class="text-sm">Alpha 0.1</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Instruções -->
+                    <div class="text-left bg-gray-900/30 p-6 rounded-lg mb-6">
+                        <h5 class="text-lg font-bold mb-4">
+                            <i class="fas fa-info-circle mr-2 text-red-500"></i> COMO INSTALAR:
+                        </h5>
+                        <ol class="space-y-3 text-gray-300">
+                            <li class="flex items-start">
+                                <span class="bg-red-900 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">1</span>
+                                <span>Clique em "BAIXAR JOGO AGORA"</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-red-900 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">2</span>
+                                <span>No Google Drive, clique no ícone de download</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-red-900 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">3</span>
+                                <span>Extraia o arquivo ZIP e execute "Re3FanR.exe"</span>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <!-- Opções extras -->
+                    <div class="space-y-4">
+                        <button id="copy-link-btn" class="resident-btn-sm w-full">
+                            <i class="fas fa-copy mr-2"></i> COPIAR LINK DO DOWNLOAD
+                        </button>
+                        <button id="back-to-form" class="resident-btn-sm w-full bg-gray-700 hover:bg-gray-600">
+                            <i class="fas fa-edit mr-2"></i> ENVIAR OUTRA MENSAGEM
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mensagem adicional -->
+            <div class="mt-8 text-center">
+                <p class="text-gray-400">
+                    <i class="fas fa-envelope mr-2"></i>
+                    O Robin entrará em contato pelo email <span id="user-email-display" class="text-red-300"></span>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="bg-black/90 border-t border-red-900 py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <p class="text-lg blood-text font-bold mb-2">RBS MAQUETE ELETRÔNICA</p>
+                    <p class="text-sm text-gray-400 max-w-md">
+                        SIGA-NOS NAS REDES E NÃO PERCA NENHUMA ATUALIZAÇÃO DESSE PESADELO DIGITAL.
+                    </p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://www.instagram.com/rbsmaqueteeletronica/?hl=pt-br" 
+                       target="_blank"
+                       class="social-icon hover:text-red-600 transition duration-300">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@rbsmaqueteeletronica5724" 
+                       target="_blank"
+                       class="social-icon hover:text-red-600 transition duration-300">
+                        <i class="fab fa-youtube text-2xl"></i>
+                    </a>
+                    <a href="mailto:robson_livre_@hotmail.com" 
+                       class="social-icon hover:text-blue-400 transition duration-300">
+                        <i class="fas fa-envelope text-2xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-800 text-center">
+                <p class="text-gray-500 text-sm">
+                    © 2024 Raccoon City Open World Project. Este é um projeto de fãs não oficial.<br>
+                    Resident Evil é propriedade da Capcom.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+ 
+    <!-- NO FINAL DO BODY -->
+<div id="simple-lightbox">
+    <div class="lightbox-container">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="">
+        <div id="lightbox-text"></div>
+    </div>
+</div>   
+    
 </body>
 </html>

@@ -1,115 +1,440 @@
-// Futchê Manager — site
-
-// ---------- cabeçalho muda ao rolar ----------
-const topo = document.getElementById("topo");
-const marcarTopo = () => topo.classList.toggle("rolou", window.scrollY > 40);
-window.addEventListener("scroll", marcarTopo, { passive: true });
-marcarTopo();
-
-// ---------- placar com narração (frases do narrador gaúcho do jogo) ----------
-const lances = [
-  { min: 0,  txt: "Rola a bola na cancha do Estrela D'Alva! Começa a peleia, tchê!" },
-  { min: 9,  txt: "O camisa 10 dá um drible desmoralizante, mas se enrola na hora do cruzamento. Bah!" },
-  { min: 17, txt: "Bah, que frio de renguear cusco aqui no Estrela D'Alva!" },
-  { min: 23, txt: "Sai na cara do gol... mas a bandeira sobe. Bah, impedido!" },
-  { min: 31, txt: "Capaz! Na trave! O centroavante quase faz!" },
-  { min: 38, txt: "BAH, É GOOOOL! Do Xavante! Limpou o zagueiro e bateu cruzado!", gol: "fora" },
-  { min: 45, txt: "Fim do primeiro tempo. Os times vão pro vestiário." },
-  { min: 52, txt: "Bah, segundo tempo autorizado! Agora é tudo ou nada." },
-  { min: 61, txt: "Jogo pegado, tchê! Ninguém dá moleza." },
-  { min: 70, txt: "Barbaridade! Soltou uma bomba de fora da área! É do Guarany!", gol: "casa" },
-  { min: 78, txt: "A torcida pede raça! \"Vamo, tchê!\"" },
-  { min: 86, txt: "Bah, que nervoso nesses minutos finais!" },
-  { min: 90, txt: "Apita o árbitro! Tudo igual em Bagé. Um ponto pra cada lado." },
-];
-const elNarr = document.getElementById("narracao");
-const elRel = document.getElementById("relogio");
-const elCasa = document.getElementById("golsCasa");
-const elFora = document.getElementById("golsFora");
-let iLance = 0, gCasa = 0, gFora = 0, digitando = null;
-
-function digitar(texto, gol) {
-  clearInterval(digitando);
-  elNarr.textContent = "";
-  elNarr.classList.toggle("gol", !!gol);
-  let i = 0;
-  digitando = setInterval(() => {
-    elNarr.textContent = texto.slice(0, ++i);
-    if (i >= texto.length) clearInterval(digitando);
-  }, 28);
+// ========== EMAILJS VERIFICAÇÃO ==========
+console.log('=== CARREGANDO SCRIPT ===');
+if (typeof emailjs === 'undefined') {
+    console.error('❌ EmailJS não carregado! Adicione o script no <head>');
+} else {
+    console.log('✅ EmailJS carregado!');
 }
-function proximoLance() {
-  const l = lances[iLance];
-  elRel.textContent = l.min === 90 ? "Fim" : l.min + "'";
-  if (l.gol) {
-    const el = l.gol === "casa" ? elCasa : elFora;
-    if (l.gol === "casa") gCasa++; else gFora++;
-    el.textContent = l.gol === "casa" ? gCasa : gFora;
-    el.classList.remove("marcou"); void el.offsetWidth; el.classList.add("marcou");
-  }
-  digitar(l.txt, l.gol);
-  iLance++;
-  if (iLance >= lances.length) {
-    setTimeout(() => { iLance = 0; gCasa = gFora = 0; elCasa.textContent = elFora.textContent = "0"; proximoLance(); }, 6000);
-  } else setTimeout(proximoLance, 4200);
+
+// ========== INICIALIZAÇÃO ==========
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('=== DOM CARREGADO ===');
+
+    // Botão para voltar ao formulário (configuração global)
+    document.addEventListener('click', function(e) {
+        if (e.target && e.target.id === 'back-to-form') {
+            const step1 = document.getElementById('contact-step-1');
+            const step2 = document.getElementById('contact-step-2');
+            const contactForm = document.getElementById('contactForm');
+            
+            if (step1 && step2) {
+                step2.classList.add('hidden');
+                step1.classList.remove('hidden');
+                
+                if (contactForm) {
+                    contactForm.reset();
+                }
+            }
+        }
+    });
+    
+    // 1. INICIALIZAR EMAILJS (se existir)
+    if (typeof emailjs !== 'undefined') {
+        emailjs.init("1JKERJLs6yLjO62a4");
+        console.log('✅ EmailJS inicializado com Public Key');
+    } else {
+        console.warn('⚠️ EmailJS não disponível. Usando fallback para mailto.');
+    }
+    
+    // 2. CONFIGURAR FORMULÁRIO DE CONTATO (NOVA VERSÃO - SUBSTITUA DAQUI)
+    function initContactForm() {
+    const contactForm = document.getElementById('contactForm');
+    const step1 = document.getElementById('contact-step-1');
+    const step2 = document.getElementById('contact-step-2');
+    
+    if (!contactForm) return;
+    
+    // LINK DO DOWNLOAD
+    const DOWNLOAD_URL = "https://drive.google.com/file/d/1C4R4p_a31Hh23iFTQu1nJHHoGi-HKsWy/view";
+    
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Coletar dados
+        const userName = document.getElementById('user_name').value;
+        const userEmail = document.getElementById('user_email').value;
+        const userMessage = document.getElementById('message').value;
+        
+        if (!userName || !userEmail || !userMessage) {
+            alert('Por favor, preencha todos os campos.');
+            return;
+        }
+        
+        // Botão de enviar
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        // Mostrar "enviando"
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> ENVIANDO...';
+        submitBtn.disabled = true;
+        
+        // Dados para EmailJS
+        const templateParams = {
+            name: userName,
+            email: userEmail,
+            message: userMessage,
+            date: new Date().toLocaleString('pt-BR'),
+            download_request: "SIM - Solicitou download"
+        };
+        
+        console.log('📤 Enviando mensagem + download:', templateParams);
+        
+        // ENVIAR VIA EMAILJS
+        if (typeof emailjs !== 'undefined') {
+            emailjs.init("1JKERJLs6yLjO62a4");
+            
+            emailjs.send(
+                'service_re6hevq',
+                'template_ifzyysf',
+                templateParams
+            )
+            .then(function(response) {
+                console.log('✅ Email enviado com sucesso!');
+                
+                // SALVAR NO LOCALSTORAGE (para lembrar)
+                saveUserData(userName, userEmail);
+                
+                // MOSTRAR ETAPA 2 (DOWNLOAD)
+                showDownloadStep(userName, userEmail);
+                
+            }).catch(function(error) {
+                console.error('❌ Erro no EmailJS:', error);
+                
+                // Mesmo se falhar o email, mostrar download
+                saveUserData(userName, userEmail);
+                showDownloadStep(userName, userEmail);
+                
+                alert('⚠️ Mensagem pode não ter sido enviada, mas você já pode baixar o jogo!');
+            });
+            
+        } else {
+            // Se EmailJS não carregar
+            saveUserData(userName, userEmail);
+            showDownloadStep(userName, userEmail);
+        }
+        
+        // Restaurar botão (só por segurança)
+        setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }, 3000);
+    });
+    
+    // FUNÇÃO PARA MOSTRAR ETAPA DE DOWNLOAD
+    function showDownloadStep(name, email) {
+        // Esconder etapa 1
+        step1.classList.add('hidden');
+        
+        // Mostrar etapa 2
+        step2.classList.remove('hidden');
+        
+        // Preencher dados do usuário
+        document.getElementById('user-greeting').textContent = name;
+        document.getElementById('user-email-display').textContent = email;
+        
+        // Configurar botão de copiar link
+        document.getElementById('copy-link-btn').addEventListener('click', function() {
+            navigator.clipboard.writeText(DOWNLOAD_URL)
+                .then(() => {
+                    const original = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check mr-2"></i> LINK COPIADO!';
+                    setTimeout(() => {
+                        this.innerHTML = original;
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Erro ao copiar:', err);
+                    alert('Não foi possível copiar. O link é: ' + DOWNLOAD_URL);
+                });
+        });
+        
+        // Botão para voltar ao formulário
+        document.getElementById('back-to-form').addEventListener('click', function() {
+            step2.classList.add('hidden');
+            step1.classList.remove('hidden');
+            contactForm.reset();
+        });
+        
+        // Rolar suavemente para a seção
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        
+        console.log('✅ Download liberado para:', name);
+    }
+    
+    // SALVAR DADOS NO LOCALSTORAGE
+    function saveUserData(name, email) {
+        localStorage.setItem('raccoon_user_name', name);
+        localStorage.setItem('raccoon_user_email', email);
+        localStorage.setItem('raccoon_download_access', 'granted');
+        localStorage.setItem('raccoon_last_access', new Date().toISOString());
+    }
+    
+    // VERIFICAR SE JÁ TEM ACESSO (ao carregar a página)
+    function checkExistingAccess() {
+        if (localStorage.getItem('raccoon_download_access') === 'granted') {
+            const name = localStorage.getItem('raccoon_user_name') || 'Jogador';
+            const email = localStorage.getItem('raccoon_user_email') || '';
+            
+            // Já tem acesso, mostrar direto a etapa 2
+            step1.classList.add('hidden');
+            step2.classList.remove('hidden');
+            
+            document.getElementById('user-greeting').textContent = name;
+            document.getElementById('user-email-display').textContent = email;
+            
+            // Mudar mensagem para quem já tem acesso
+            document.querySelector('#contact-step-2 h3').textContent = 'BEM-VINDO DE VOLTA!';
+            document.querySelector('#contact-step-2 p.text-xl').textContent = 
+                `Que bom te ver novamente, ${name}!`;
+            document.querySelector('#contact-step-2 p.text-gray-400').textContent = 
+                'Você já tem acesso ao download do jogo:';
+                
+            console.log('👋 Usuário retornando:', name);
+        }
+    }
+    
+    // Executar verificação ao carregar
+    checkExistingAccess();
 }
-proximoLance();
+    
+    // 3. SEU CÓDIGO EXISTENTE (com algumas correções)
+    
+    // Elementos de áudio
+    const bgMusic = document.getElementById('bg-music');
+    const toggleSoundBtn = document.getElementById('toggle-sound');
+    let isPlaying = false;
 
-// ---------- rádio: frases do narrador ----------
-const frases = [
-  "Bah, tá valendo! Te aprochega que o jogo vai começar!",
-  "Barbaridade! Foi um baile!",
-  "Bah, que falta! Botou a bola onde a coruja dorme!",
-  "Que defesa, tchê! Tirou com a ponta dos dedos!",
-  "Bah, no travessão! O chute tirou tinta do poste!",
-  "O guri pede a bola e organiza o time. O guri é cuera!",
-  "Tentou o lençol e a bola sobrou pro adversário. Capaz que ia dar certo!",
-  "Reclama de falta, mas o árbitro manda seguir. \"Levanta, tchê!\"",
-  "Balançou a rede... mas o VAR chama. Bah, anulado! A indiada não acredita.",
-  "Suada, mas é nossa, tchê!",
-];
-const elFrase = document.getElementById("fraseRadio");
-const elPontos = document.getElementById("pontosRadio");
-let iFrase = 0, timerFrase;
-frases.forEach((_, i) => {
-  const b = document.createElement("button");
-  b.setAttribute("aria-label", "Frase " + (i + 1));
-  b.addEventListener("click", () => mostrarFrase(i));
-  elPontos.appendChild(b);
+    if (toggleSoundBtn && bgMusic) {
+        toggleSoundBtn.addEventListener('click', function() {
+            if (isPlaying) {
+                bgMusic.pause();
+                toggleSoundBtn.innerHTML = '<i class="fas fa-volume-up mr-2"></i>Ligar Som';
+                toggleSoundBtn.classList.remove('bg-red-700');
+                toggleSoundBtn.classList.add('bg-red-900/80');
+            } else {
+                bgMusic.play().then(() => {
+                    toggleSoundBtn.innerHTML = '<i class="fas fa-volume-mute mr-2"></i>Desligar Som';
+                    toggleSoundBtn.classList.remove('bg-red-900/80');
+                    toggleSoundBtn.classList.add('bg-red-700');
+                }).catch(err => {
+                    console.log('Erro no áudio:', err);
+                });
+            }
+            isPlaying = !isPlaying;
+        });
+    }
+
+    // Efeito de digitação
+    function initTypewriter() {
+        const typewriter = document.querySelector('.typewriter');
+        if (typewriter) {
+            const text = typewriter.textContent;
+            typewriter.textContent = '';
+            typewriter.style.width = '0';
+            
+            setTimeout(() => {
+                let i = 0;
+                const typing = setInterval(() => {
+                    if (i < text.length) {
+                        typewriter.textContent += text.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(typing);
+                        typewriter.style.borderRight = 'none';
+                    }
+                }, 50);
+            }, 500);
+        }
+    }
+
+    // Efeitos galeria
+    function initGalleryEffects() {
+        const galleryItems = document.querySelectorAll('.gallery-item, .gallery-video');
+        galleryItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.boxShadow = '0 0 15px rgba(255, 0, 0, 0.7)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+                this.style.boxShadow = 'none';
+            });
+        });
+    }
+
+    // Smooth scroll
+    function initSmoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    }
+
+    // Header scroll
+    function initHeaderScroll() {
+        const header = document.querySelector('header');
+        if (header) {
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    header.classList.add('shadow-2xl');
+                } else {
+                    header.classList.remove('shadow-2xl');
+                }
+            });
+        }
+    }
+
+    // Inicializar tudo
+    function initAll() {
+        initTypewriter();
+        initGalleryEffects();
+        initSmoothScroll();
+        initHeaderScroll();
+        initContactForm(); // ← FORMULÁRIO
+        initBloodEffect(); // ← EFEITO SANGUE
+        
+        console.log('✅ Todos os sistemas inicializados');
+    }
+
+    initAll();
+
+    // Auto-play vídeo
+    const bgVideo = document.querySelector('.video-background video');
+    if (bgVideo) {
+        bgVideo.play().catch(e => {
+            console.log('Vídeo auto-play bloqueado');
+            bgVideo.muted = true;
+            bgVideo.play();
+        });
+    }
 });
-function mostrarFrase(i) {
-  iFrase = i;
-  elFrase.classList.add("troca");
-  setTimeout(() => { elFrase.textContent = "“" + frases[i] + "”"; elFrase.classList.remove("troca"); }, 350);
-  [...elPontos.children].forEach((b, k) => b.classList.toggle("ativo", k === i));
-  clearTimeout(timerFrase);
-  timerFrase = setTimeout(() => mostrarFrase((iFrase + 1) % frases.length), 5000);
+
+// ========== LIGHTBOX ==========
+(function() {
+    if (!document.getElementById('simple-lightbox')) {
+        const lightboxHTML = `
+            <div id="simple-lightbox">
+                <div class="lightbox-container">
+                    <span class="close-lightbox">&times;</span>
+                    <img id="lightbox-img" src="" alt="">
+                    <div id="lightbox-text"></div>
+                </div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', lightboxHTML);
+    }
+    
+    const lightbox = document.getElementById('simple-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxText = document.getElementById('lightbox-text');
+    
+    window.openLightbox = function(imgSrc, imgAlt) {
+        lightboxImg.src = imgSrc;
+        lightboxImg.alt = imgAlt;
+        lightboxText.textContent = imgAlt;
+        lightbox.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    };
+    
+    window.closeLightbox = function() {
+        lightbox.classList.remove('show');
+        document.body.style.overflow = 'auto';
+    };
+    
+    function initLightbox() {
+        document.querySelectorAll('.gallery-item').forEach(img => {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', function() {
+                openLightbox(this.src, this.alt);
+            });
+        });
+    }
+    
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('close-lightbox') || e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+    
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('show')) {
+            closeLightbox();
+        }
+    });
+    
+    document.addEventListener('DOMContentLoaded', initLightbox);
+})();
+
+// ========== EFEITO SANGUE ==========
+function initBloodEffect() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('mouseenter', function() {
+            this.style.textShadow = '0 0 10px rgba(255, 0, 0, 0.8)';
+            this.style.color = '#ff0000';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+            this.style.textShadow = '';
+            this.style.color = '';
+        });
+    });
 }
-mostrarFrase(0);
 
-// ---------- elementos surgem ao rolar ----------
-const surgir = new IntersectionObserver((entradas) => {
-  entradas.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visivel"); surgir.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll(".clube, .recurso, .galeria figure, .radio, .baixar-caixa").forEach((el, i) => {
-  el.classList.add("surge");
-  el.style.transitionDelay = (i % 4) * 80 + "ms";
-  surgir.observe(el);
-});
+// ========== TESTES NO CONSOLE ==========
+window.testEmailJS = function() {
+    console.log('=== TESTE EMAILJS ===');
+    
+    if (typeof emailjs === 'undefined') {
+        console.error('❌ EmailJS não carregado!');
+        return;
+    }
+    
+    emailjs.init("1JKERJLs6yLjO62a4");
+    
+    emailjs.send(
+        'service_re6hevq',
+        'template_ifzyysf',
+        {
+            name: "TESTE CONSOLE",
+            email: "teste@console.com",
+            message: "Testando do console!",
+            date: new Date().toLocaleString('pt-BR')
+        }
+    ).then(r => {
+        console.log('✅ Teste enviado!', r);
+        alert('✅ Teste enviado! Verifique o email do Robin.');
+    }).catch(e => {
+        console.error('❌ Erro:', e);
+        alert('❌ Erro: ' + e.text);
+    });
+};
 
-// ---------- galeria com lightbox ----------
-const lb = document.getElementById("lightbox");
-const lbImg = lb.querySelector("img");
-const lbLeg = lb.querySelector(".legenda");
-document.querySelectorAll(".galeria figure").forEach((f) => {
-  f.addEventListener("click", () => {
-    lbImg.src = f.dataset.img;
-    lbImg.alt = f.querySelector("img").alt;
-    lbLeg.textContent = f.querySelector("figcaption").textContent;
-    lb.classList.add("aberta");
-    lb.setAttribute("aria-hidden", "false");
-  });
-});
-function fecharLb() { lb.classList.remove("aberta"); lb.setAttribute("aria-hidden", "true"); }
-lb.addEventListener("click", (e) => { if (e.target !== lbImg) fecharLb(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharLb(); });
+// Log inicial
+console.log('Script.js carregado com sucesso!');
+console.log('Para testar EmailJS, digite no console: testEmailJS()');
+
+function openTeaserVideo() {
+    const wrapper = document.querySelector(".teaser-wrapper");
+
+    wrapper.innerHTML = `
+        <video src="wallpaper/TEASER.mp4" 
+               controls 
+               autoplay 
+               class="w-full rounded-lg">
+        </video>
+    `;
+}
